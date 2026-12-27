@@ -15,6 +15,7 @@ import SceneOptions from './SceneOptions.vue';
 import SceneShotList from './SceneShotList.vue';
 import DrawControls from './panels/DrawControls.vue';
 import GeoImport from './panels/GeoImport.vue';
+import WatchlistPanel from './panels/WatchlistPanel.vue';
 import WorkflowsSection from './panels/WorkflowsSection.vue';
 import UiSelect from '../kit/UiSelect.js';
 import LayerSectionIndex from './panels/LayerSectionIndex.vue';
@@ -105,7 +106,7 @@ onBeforeUnmount(() => stopOpenClass?.());
   <RailPanel id="utilities-panel" start-collapsed :title="t('TOOLS')" title-tag="h2" :hint="t('Your own files and drawings, imagery and workflows')" scroll>
     <section class="tools-section" data-section="map" :aria-label="t('Map tools')">
       <h3 class="data-layer-group-heading tools-heading" data-group="map">{{ t('Map tools') }}</h3>
-      <div class="utilities-tools"><GeoImport /><DrawControls /></div>
+      <div class="utilities-tools"><WatchlistPanel /><GeoImport /><DrawControls /></div>
       <WorkflowsSection section="map" />
       <div id="utilities-toggles" class="data-toggle-list utilities-list"></div>
     </section>

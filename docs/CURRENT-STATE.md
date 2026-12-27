@@ -650,6 +650,20 @@ provider registration rejects compositions that cannot fit rather than truncatin
 identities. A malformed or duplicate entry invalidates the complete custom-switch
 field. Whole-link size limits apply as well.
 
+## Watchlist (Ripple)
+
+TOOLS ▸ Watchlist (`WatchlistPanel.vue`, `src/ui/stores/watchlist.js`) adds,
+edits, deletes and imports a person's places, suppliers, routes and materials.
+`/api/ripple/watchlist` (`server/providers/ripple.js`) keeps them in
+`~/.ripple/watchlist.json` and answers only this computer, through the
+Provider Settings gate without its trusted peers. Each save names the revision
+it started from; an older one answers 409. The previous copy stays beside the
+file, and a damaged file is reported, never overwritten. The `watchlist` layer
+(`src/layers/watchlist/`) draws them through the shared GeoJSON layer. It is
+local-only, keeps its items out of the context store and lists no analyst
+records, so voice, chat and Context's lists cannot read them, and a click on a
+pin opens no card. The window is English only. Plan: [RIPPLE.md](./RIPPLE.md).
+
 ## Data Library
 
 DATA LAYERS keeps its curated core layers; everything else lives in the Data

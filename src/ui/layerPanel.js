@@ -132,6 +132,10 @@ function lifecycleStateLabel(lifecycleState) {
 // Presentation order is independent of catalog registration and startup order.
 const PANEL_GROUPS = [
   {
+    label: msg('Watchlist'),
+    ids: ['watchlist'],
+  },
+  {
     label: msg('Movement'),
     ids: [
       'satellites',

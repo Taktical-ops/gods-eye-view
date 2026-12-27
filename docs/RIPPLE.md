@@ -12,14 +12,17 @@ transformers and switchgear.
 
 | Phase | What it delivers | Status |
 | --- | --- | --- |
-| 0. Plan | This document | Written, waiting for review |
-| 1. Watchlist | Add, edit and import my items, shown as one layer | Not started |
+| 0. Plan | This document | Done |
+| 1. Watchlist | Add, edit and import my items, shown as one layer | Built, waiting for my review |
 | 2. Matching | Link events to my items with plain rules, and show why | Not started |
 | 3. Morning brief | Claude writes the top 5; clicking one flies there | Not started |
 | 4. Ships | Replace AISStream, which ends 31 Dec 2026 | Not started |
 | 5. Replay | Save events and score past warnings | Not started |
 
-No application code has changed yet.
+Phase 1 in use: open **TOOLS ▸ Watchlist**. To try it, import the made-up
+[`sample.csv`](../src/layers/watchlist/sample.csv). A CSV needs `name`, `lat`
+and `lon`; it can also have `kind`, `materials` (split by `;`), `radius_km`,
+`notes`, and for a route `points` (`29.73 -95.27; 32.78 -96.80`).
 
 ## Rules
 
@@ -62,8 +65,13 @@ copper because it hits a mine, port or supplier that I tagged "copper".
 **How:** the browser asks the local server for the list; the server reads one
 file that lives outside this repository; GEV's existing GeoJSON layer draws it.
 
-**Files.** Checked against the code on 2026-12-27; may shift slightly in the
-build.
+**Limits today.** Clicking a pin opens no card (see the decision log). The
+form and its messages are English only. A route is drawn as a line of constant
+compass bearing, not the shortest path, so Phase 2 must measure to the line as
+drawn. The file stays on one computer: back up `~/.ripple/` yourself. Running
+the app in a container needs that folder kept outside the container.
+
+**Files.**
 
 New:
 
@@ -74,6 +82,7 @@ New:
 | `src/layers/watchlist/index.js` | The layer, a thin wrapper over the existing GeoJSON layer |
 | `src/ui/stores/watchlist.js` | State for the panel |
 | `src/ui/views/panels/WatchlistPanel.vue` | Add, edit, delete and import form |
+| `src/app/watchlist.js` | Joins the form to the map: draw, fly to, read the map's middle |
 | `src/layers/watchlist/sample.csv` | Made-up suppliers |
 | Tests beside the first three | |
 
@@ -87,11 +96,12 @@ Small edits, mostly one entry each:
 | `src/ui/layerPanel.js`, `src/ui/layerNames.js` | Its row and name in Data Layers |
 | `src/ui/views/LayerPanelsView.vue` | Place the form |
 | `src/voice/layerManifest.js` | List it as voice-off, which a test requires |
-| `src/data/entityContext.js`, `src/hudTelemetry.js` | Card wording and short code |
+| `src/app/tools.js` | Start and stop the join above |
+| `src/hudTelemetry.js` | Its short code |
 | `src/tools/queries/panelRequest.js` | Stop MCP's general "fetch any path" tool from reading the list |
-| `src/i18n/same-as-english.json` | GEV fails its tests on untranslated text; this keeps "Watchlist" in English |
+| `src/i18n/locales/*.json` | The layer's name; GEV fails its tests on a missing translation |
 | `src/app/constructCatalog.test.mjs` | Update the pinned layer count |
-| `scripts/package-boundaries.json`, `scripts/format-scope.json` | Only if the checks ask for it |
+| `scripts/package-boundaries.json` | List the new files; a check requires it |
 | `docs/CURRENT-STATE.md` | GEV's reference for what the app does |
 
 **Done when:** I can add, edit, delete and import items; they survive a
@@ -202,7 +212,9 @@ address and are committed to the repository, which would publish my list.
 | A share link | Register the layer as local-only |
 | Another device on my network | Accept requests from this computer only |
 | An address lookup | Looking up an address sends it to an outside service. Prefer coordinates in the import. Never send a supplier's name |
-| Voice or chat | Map screenshots sent to OpenAI or Gemini show whatever is on screen. Hide the Watchlist layer before using them |
+| Voice or chat reading map items | GEV's voice tools can read any item in the shared selection store, on any layer. Watchlist items never enter it |
+| Voice or chat screenshots | **Not blocked.** Map screenshots sent to OpenAI or Gemini show whatever is on screen. Hide the Watchlist layer before using them |
+| The MCP server's general request tool | Refuses `/api/ripple` |
 | Claude, in Phase 3 | The brief sends matched items to Claude. Send only the fields it needs |
 
 ## Non-commercial and restricted sources
@@ -250,6 +262,9 @@ attribution.
 | 2026-12-27 | Reuse the GeoJSON layer instead of writing a renderer | Least new code | Proposed |
 | 2026-12-27 | Run the brief through MCP, not an AI key in the app | Reuses the existing connection and stores no new secret | Proposed |
 | 2026-12-27 | Start saving events in Phase 2 | Phase 5 cannot score days we never saved | Proposed |
+| 2026-12-27 | Watchlist items stay out of the shared selection store | Voice and chat read that store and send answers to OpenAI or Gemini. The cost: no click-to-open card yet | Proposed |
+| 2026-12-27 | Import requires coordinates; an address alone is refused | Looking one up would send it to an outside service | Default until question 2 is answered |
+| 2026-12-27 | Refuse a save made from an out-of-date list, and keep the previous copy | Two open tabs could otherwise erase each other's edits | Proposed |
 
 ## Open questions
 

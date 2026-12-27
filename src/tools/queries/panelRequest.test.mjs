@@ -107,6 +107,7 @@ test('a request body and method pass through; settings and other sites do not', 
   assert.equal(new TextDecoder().decode(requests[0].body), '{"a":1}');
   for (const path of [
     '/api/setup/status',
+    '/api/ripple/watchlist',
     '/api/setup',
     '/api/%73etup/status',
     '//evil.example/x',

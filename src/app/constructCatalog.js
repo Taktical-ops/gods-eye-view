@@ -20,6 +20,7 @@ import { createApplicationBikeshare } from './layers/bikeshare.js';
 import { createApplicationDirections } from './layers/directions.js';
 import { createApplicationRecentImagery } from './layers/recentImagery.js';
 import { createOsmPlacesLayer } from '../layers/osmPlaces/index.js';
+import { createWatchlistLayer } from '../layers/watchlist/index.js';
 import { createApplicationTransit } from './layers/transit.js';
 import { createApplicationRail } from './layers/rail.js';
 import { createApplicationInstallations } from './layers/militaryInstallations.js';
@@ -267,6 +268,7 @@ export function createApplicationCatalog({
           overlayHost,
           groundFloor: surface.groundFloor,
         }),
+        createWatchlistLayer(localGeoJsonServices),
         vessels,
         installations,
         createApplicationAwareness({

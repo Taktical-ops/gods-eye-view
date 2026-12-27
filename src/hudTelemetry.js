@@ -69,6 +69,7 @@ export const LAYER_PROTOCOL_CODES = Object.freeze({
   'local-datacenters': 'DC',
   'local-dams': 'DAMS',
   'osm-places': 'OSM',
+  watchlist: 'WATCH',
   'recent-imagery': 'SATIMG',
   'drone-airspace': 'NOTAM',
   'us-tfr': 'TFR',

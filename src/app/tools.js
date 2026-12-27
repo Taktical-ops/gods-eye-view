@@ -44,6 +44,8 @@ import { installKeepHost } from './keepHost.js';
 import { applicationPinia } from '../ui/vueRuntime.js';
 import { viewBounds as viewBoundsOf } from '../voice/viewBounds.js';
 import { installWorkflows, viewOf } from './workflows.js';
+import { installWatchlist } from './watchlist.js';
+import { useWatchlistStore } from '../ui/stores/watchlist.js';
 import { createContextCardOpener } from '../ui/stores/entityCard.js';
 import { initImageryBoxTool } from '../ui/imageryBoxTool.js';
 import { initGroundPickTool } from '../ui/groundPickTool.js';
@@ -389,6 +391,14 @@ export function createApplicationTools({
       useAreasStore(applicationPinia()).openArea(`picture:${id}`),
   });
   defer(() => geoFileImport?.destroy());
+  // TOOLS ▸ Watchlist: Ripple's own places, suppliers, routes and materials.
+  const watchlist = installWatchlist({
+    viewer,
+    dataManager,
+    navigation: styleManager,
+    store: useWatchlistStore(applicationPinia()),
+  });
+  defer(() => watchlist.destroy());
   // What a host keeps across a reload: shapes, files, groups, ended runs.
   const keepHost = installKeepHost({
     annotations,

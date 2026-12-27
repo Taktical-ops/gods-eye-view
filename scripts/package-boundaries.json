@@ -93,6 +93,10 @@
   "application": {
     "exports": ["./application"],
     "modules": [
+      "src/data/libraryLayerIds.js",
+      "src/library/manifest.js",
+      "src/library/formats.js",
+      "src/library/extent.js",
       "src/data/flightLevelRule.js",
       "src/data/heldCameras.js",
       "src/ui/privacy/ExternalMediaNotice.vue",
@@ -367,6 +371,8 @@
       "src/ui/stores/cockpit.js",
       "src/ui/stores/context.js",
       "src/ui/stores/dataLibrary.js",
+      "src/ui/stores/watchlist.js",
+      "src/layers/watchlist/model.js",
       "src/ui/stores/dataPacks.js",
       "src/ui/stores/display.js",
       "src/ui/stores/docked.js",
@@ -482,6 +488,7 @@
       "src/ui/views/panels/FilteredOut.vue",
       "src/ui/views/panels/FlightCockpitView.vue",
       "src/ui/views/panels/GeoImport.vue",
+      "src/ui/views/panels/WatchlistPanel.vue",
       "src/ui/views/panels/GlobeActions.vue",
       "src/ui/views/panels/GlobeCompass.vue",
       "src/ui/views/panels/HazardSummary.vue",
@@ -5412,6 +5419,10 @@
       "./voice/actions"
     ],
     "modules": [
+      "src/layers/watchlist/model.js",
+      "src/layers/watchlist/index.js",
+      "src/ui/stores/watchlist.js",
+      "src/app/watchlist.js",
       "src/data/cctvFrameTime.js",
       "src/data/flightLevelRule.js",
       "src/app/openingState.js",
@@ -7208,6 +7219,12 @@
   "application-layer-construction": {
     "exports": ["./application/layers"],
     "modules": [
+      "src/data/libraryLayerIds.js",
+      "src/library/manifest.js",
+      "src/library/formats.js",
+      "src/library/extent.js",
+      "src/layers/watchlist/model.js",
+      "src/layers/watchlist/index.js",
       "src/data/cctvFrameTime.js",
       "src/data/flightLevelRule.js",
       "scripts/qa-street-level.mjs",

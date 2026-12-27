@@ -515,6 +515,8 @@ export const VOICE_OFF_LAYERS = Object.freeze({
   // Same budget: a historical wreck archive waits for room too.
   shipwrecks: 'historical shipwreck archive; no room in the prompt budget',
   news: 'browsed in the News panel; voice tools are a later step',
+  watchlist:
+    'private list; its items stay out of voice and chat (layers/watchlist)',
   'wildlife-sightings':
     'community observation layer; no room in the prompt budget',
   rail: 'train layer; no room in the prompt budget, and "trains" still names transit',

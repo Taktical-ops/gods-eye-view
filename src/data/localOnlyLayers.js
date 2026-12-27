@@ -6,4 +6,6 @@
 export const LOCAL_ONLY_LAYER_METADATA = Object.freeze([
   Object.freeze({ id: 'local-adsb', disposition: 'local-only' }),
   Object.freeze({ id: 'osm-places', disposition: 'local-only' }),
+  // Ripple's watchlist: whom I buy from must not reach a link.
+  Object.freeze({ id: 'watchlist', disposition: 'local-only' }),
 ]);
