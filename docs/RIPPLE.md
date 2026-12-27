@@ -100,7 +100,7 @@ Small edits, mostly one entry each:
 | `src/hudTelemetry.js` | Its short code |
 | `src/tools/queries/panelRequest.js` | Stop MCP's general "fetch any path" tool from reading the list |
 | `src/i18n/locales/*.json` | The layer's name; GEV fails its tests on a missing translation |
-| `src/app/constructCatalog.test.mjs` | Update the pinned layer count |
+| `src/app/constructCatalog.test.mjs`, `src/app/sourceComposition.test.mjs` | Update the pinned layer count |
 | `scripts/package-boundaries.json` | List the new files; a check requires it |
 | `docs/CURRENT-STATE.md` | GEV's reference for what the app does |
 

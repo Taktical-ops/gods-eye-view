@@ -50,7 +50,10 @@ const sorted = computed(() =>
   [...store.items].sort((a, b) => a.name.localeCompare(b.name)),
 );
 
+/** Whether the window has been opened: until then the page holds no dialog. */
+const opened = ref(false);
 function openWindow() {
+  opened.value = true;
   store.open = true;
   void store.load();
 }
@@ -126,7 +129,7 @@ function onClosed() {
       <UiIcon class="pp-icon" name="star" :size="null" />
       <span class="pp-label">Watchlist</span>
     </UiButton>
-    <Teleport to="body">
+    <Teleport v-if="opened" to="body">
       <UiDialog
         id="watchlist"
         ref="root"
