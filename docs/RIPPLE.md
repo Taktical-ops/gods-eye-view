@@ -219,8 +219,9 @@ address and are committed to the repository, which would publish my list.
 
 ## Non-commercial and restricted sources
 
-"Personal use" is not automatically "non-commercial". If Ripple informs work
-decisions, treat these as off-limits until their terms are checked.
+Ripple is strictly for personal use (decided 2026-12-27), so these may be used
+within their own terms. If it ever informs work decisions, they are off-limits
+until those terms are checked again.
 
 From [DATA_SOURCES.md](../DATA_SOURCES.md), which stays the full record (Cesium ion
 is from the [README](../README.md)):
@@ -263,11 +264,11 @@ attribution.
 | 2026-12-27 | Run the brief through MCP, not an AI key in the app | Reuses the existing connection and stores no new secret | Proposed |
 | 2026-12-27 | Start saving events in Phase 2 | Phase 5 cannot score days we never saved | Proposed |
 | 2026-12-27 | Watchlist items stay out of the shared selection store | Voice and chat read that store and send answers to OpenAI or Gemini. The cost: no click-to-open card yet | Proposed |
-| 2026-12-27 | Import requires coordinates; an address alone is refused | Looking one up would send it to an outside service | Default until question 2 is answered |
+| 2026-12-27 | Import requires coordinates; an address alone is refused | Looking one up would send it to an outside service | Default until question 1 is answered |
 | 2026-12-27 | Refuse a save made from an out-of-date list, and keep the previous copy | Two open tabs could otherwise erase each other's edits | Proposed |
+| 2026-12-27 | Ripple is strictly for personal use | Settles which sources it may use | Agreed |
 
 ## Open questions
 
-1. Will Ripple inform work decisions, or is it strictly personal?
-2. Will my import file have coordinates, or only addresses?
-3. Can the ship layer stay dark until Phase 4, or should Phase 4 move up?
+1. Will my import file have coordinates, or only addresses?
+2. Can the ship layer stay dark until Phase 4, or should Phase 4 move up?
